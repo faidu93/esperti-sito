@@ -12,6 +12,7 @@ module.exports = {
     "./fantalistone.html",
     "./iscriviti.html",
     "./privacy.html",
+    "./risorse.html",
   ],
   theme: {
     extend: {

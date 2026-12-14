@@ -31,6 +31,7 @@ No JS/HTML build or lint/test tooling. Edit the HTML files directly and open the
 - `asta.html` — auction listing/registration page (see Auction system below)
 - `donazione.html` — standalone redirect page to a PayPal.me donation link (meta-refresh + JS fallback), not styled like the rest of the site
 - `privacy.html` — privacy policy
+- `risorse.html` — contenuti scaricabili gratuiti (PDF) che Marco manda in DM con un link (noindex, non nella sitemap). Un contenuto = una card nel file (istruzioni nel commento HTML), l'immagine in `assets/risorse/`, il PDF in `risorse/`. Fa parte della build Tailwind (`tailwind.config.js`).
 
 Each page is fully self-contained: the `<head>` (Tailwind CDN script + inline `tailwind.config`), the top nav, the mobile hamburger menu, the page-loader splash, and the `IntersectionObserver`-based `.reveal-on-scroll` animation logic are all duplicated inline in every file rather than shared. When changing the design system, nav links, or shared behavior, the edit must be repeated across `index.html`, `asta.html`, and `iscriviti.html` (grep for the pattern first, e.g. `grep -n "tailwind-config" *.html`).
 
