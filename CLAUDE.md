@@ -33,12 +33,12 @@ No JS/HTML build or lint/test tooling. Edit the HTML files directly and open the
 - `privacy.html` — privacy policy
 - `risorse.html` — contenuti scaricabili gratuiti (PDF) che Marco manda in DM con un link (noindex, non nella sitemap). Un contenuto = una card nel file (istruzioni nel commento HTML), l'immagine in `assets/risorse/`, il PDF in `risorse/`. Fa parte della build Tailwind (`tailwind.config.js`).
 
-Each page is fully self-contained: the `<head>` (Tailwind CDN script + inline `tailwind.config`), the top nav, the mobile hamburger menu, the page-loader splash, and the `IntersectionObserver`-based `.reveal-on-scroll` animation logic are all duplicated inline in every file rather than shared. When changing the design system, nav links, or shared behavior, the edit must be repeated across `index.html`, `asta.html`, and `iscriviti.html` (grep for the pattern first, e.g. `grep -n "tailwind-config" *.html`).
+Each page is fully self-contained: the `<head>`, the top nav, the mobile hamburger menu, the page-loader splash, and the `IntersectionObserver`-based `.reveal-on-scroll` animation logic are all duplicated inline in every file rather than shared. When changing the design system, nav links, or shared behavior, the edit must be repeated across `index.html`, `asta.html`, and `iscriviti.html` (grep for the pattern first).
 
 ## Design system
 
 Full rules are in `DESIGN.md` — read it before touching styling. Key points:
-- Dark, ink-grey palette (`surface` `#131313`) with a single vibrant orange accent (`primary-container` `#ff6b00`), defined as custom Tailwind color tokens (`surface-container-*`, `on-*`, etc.) inside each page's inline `tailwind.config`.
+- Dark, ink-grey palette (`surface` `#131313`) with a single vibrant orange accent (`primary-container` `#ff6b00`), defined as custom Tailwind color tokens (`surface-container-*`, `on-*`, etc.) in `tailwind.config.js`.
 - **No 1px solid divider borders** for sectioning — use background-color shifts or spacing instead. Borders that do exist should be "ghost borders" (`outline-variant` at ~15% opacity), never fully opaque.
 - Two-font system: `font-headline` (Space Grotesk) for display/headlines, `font-body` (Plus Jakarta Sans) for body text.
 - Shadows are ambient/soft (`on-surface` at 6% opacity, large blur), never hard drop shadows.
